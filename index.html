@@ -1,0 +1,86 @@
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return """
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Birthday Surprise!</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background: #ffe6f0;
+                text-align: center;
+                padding: 50px;
+            }
+            .container {
+                background: #fff0f5;
+                padding: 40px;
+                border-radius: 20px;
+                display: inline-block;
+                box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            }
+            h1 {
+                color: #ff3399;
+            }
+            button {
+                padding: 15px 30px;
+                font-size: 1.2em;
+                margin-top: 20px;
+                border-radius: 10px;
+                border: none;
+                cursor: pointer;
+                background-color: #ff3399;
+                color: white;
+                transition: 0.3s;
+            }
+            button:hover {
+                background-color: #ff66b3;
+            }
+            .heart {
+                color: red;
+                font-size: 50px;
+                position: relative;
+                animation: pop 0.5s forwards;
+                opacity: 0;
+            }
+            @keyframes pop {
+                0% { transform: scale(0); opacity: 0; }
+                50% { transform: scale(1.5); opacity: 1; }
+                100% { transform: scale(1); opacity: 1; }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>🎉 Happy Birthday! 🎂</h1>
+            <p>Click the button to see some love!</p>
+            <button onclick="showHeart()">Send Love ❤️</button>
+            <div id="heart-container"></div>
+        </div>
+
+        <script>
+            function showHeart() {
+                const container = document.getElementById('heart-container');
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                container.appendChild(heart);
+
+                // Remove heart after animation
+                setTimeout(() => {
+                    heart.remove();
+                }, 1500);
+            }
+        </script>
+    </body>
+    </html>
+    """
+
+if __name__ == "__main__":
+    app.run(debug=True)
